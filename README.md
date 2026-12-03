@@ -11,10 +11,11 @@ A responsive toll-operations application with a Java 17 / Spring Boot REST API, 
 
 ## Database setup
 
-Open a MySQL client and execute the scripts from the project root:
+Create the database, then execute the scripts from the project root:
 
 ```powershell
-Get-Content database\schema.sql | mysql -u root -p
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS smart_toll CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci"
+Get-Content database\schema.sql | mysql -u root -p smart_toll
 Get-Content database\sample_data.sql | mysql -u root -p smart_toll
 ```
 
@@ -31,6 +32,19 @@ mvn spring-boot:run
 ```
 
 The API starts at `http://localhost:8080/api`. The database connection can also be set with `DB_URL`; defaults are in `backend/src/main/resources/application.properties`. Never put production credentials in source control.
+
+## Deploy to Railway
+
+Create a Railway project from this GitHub repository and add a MySQL service. Railway detects the root `Dockerfile` and builds the Spring Boot app. Name the database service `MySQL`, then add these variables to the app service:
+
+```text
+DB_URL=jdbc:mysql://${{MySQL.MYSQLHOST}}:${{MySQL.MYSQLPORT}}/${{MySQL.MYSQLDATABASE}}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+DB_USER=${{MySQL.MYSQLUSER}}
+DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+DB_INIT_MODE=always
+```
+
+`DB_INIT_MODE=always` creates the tables and repeatable demo data on startup. Enable a public domain for the app service in Railway's Networking settings to make the website accessible.
 
 ## Start the complete website
 

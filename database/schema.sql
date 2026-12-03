@@ -1,8 +1,3 @@
-CREATE DATABASE IF NOT EXISTS smart_toll
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_0900_ai_ci;
-USE smart_toll;
-
 CREATE TABLE IF NOT EXISTS vehicles (
   vehicle_no VARCHAR(15) NOT NULL,
   owner_name VARCHAR(100) NOT NULL,

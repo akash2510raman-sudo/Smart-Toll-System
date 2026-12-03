@@ -1,5 +1,3 @@
-USE smart_toll;
-
 INSERT IGNORE INTO vehicles (vehicle_no, owner_name, phone) VALUES
 ('TN01AB1234', 'Arun Kumar', '9876543210'),
 ('TN09CD5678', 'Priya Suresh', '9876543211'),

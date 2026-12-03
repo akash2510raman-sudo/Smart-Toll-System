@@ -47,6 +47,14 @@
                 <directory>../frontend</directory>
                 <targetPath>static</targetPath>
             </resource>
+            <resource>
+                <directory>../database</directory>
+                <targetPath>db</targetPath>
+                <includes>
+                    <include>schema.sql</include>
+                    <include>sample_data.sql</include>
+                </includes>
+            </resource>
         </resources>
         <plugins>
             <plugin>
